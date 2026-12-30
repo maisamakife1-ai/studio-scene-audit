@@ -11,7 +11,7 @@
 | Output | What counts |
 | --- | --- |
 | parts | BaseParts including MeshParts |
-| moving | Unanchored parts, even when stationary |
+| unanchored | Parts that are not anchored, moving or not |
 | meshes | MeshPart instances, regardless of triangle count |
 | lights | Enabled lights |
 | shadows | Enabled lights with shadows enabled |
@@ -23,7 +23,7 @@ Totals include all groups. Rankings omit zeros. Siblings with identical names ca
 
 In a blank place create a folder named Test with two anchored Parts. Give each a PointLight. Enable shadows on one and disable the other light. Add a ParticleEmitter with Rate 15 to one part. Set the root to workspace.Test.
 
-Expect 2 parts, 0 moving, 0 meshes, 1 light, 1 shadow and rate 15. Disable the emitter and rerun. Only rate should fall to 0.
+Expect 2 parts, 0 unanchored, 0 meshes, 1 light, 1 shadow and rate 15. Disable the emitter and rerun. Only rate should fall to 0. Then uncheck Anchored on one part and rerun without pressing Play. Expect 2 parts and 1 unanchored.
 
 ## Interpreting the results
 
